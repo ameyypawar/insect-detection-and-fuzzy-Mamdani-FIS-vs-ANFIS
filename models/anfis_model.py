@@ -41,6 +41,19 @@ class ANFISModel(tf.keras.Model):
             initializer="zeros", trainable=True,
         )
 
+    def get_config(self):
+        config = super().get_config()
+        config.update({
+            "n_inputs": self.n_inputs,
+            "n_rules": self.n_rules,
+            "n_classes": self.n_classes,
+        })
+        return config
+
+    @classmethod
+    def from_config(cls, config):
+        return cls(**config)
+
     def call(self, inputs, training=False):
         # inputs shape: (batch, n_inputs)
         x = tf.cast(inputs, tf.float32)

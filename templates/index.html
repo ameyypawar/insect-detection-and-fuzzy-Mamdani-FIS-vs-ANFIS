@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Insect Detector</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+            border-bottom: 1px solid #334155;
+            padding: 24px 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .header p {
+            color: #94a3b8;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+        .upload-area {
+            border: 2px dashed #475569;
+            border-radius: 16px;
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #1e293b;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #3b82f6;
+            background: #1e293b;
+        }
+        .upload-area svg {
+            width: 48px;
+            height: 48px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+        .upload-area h3 { color: #cbd5e1; font-size: 18px; }
+        .upload-area p { color: #64748b; font-size: 13px; margin-top: 8px; }
+        #file-input { display: none; }
+        .preview-section {
+            display: none;
+            margin-top: 24px;
+            text-align: center;
+        }
+        .preview-section img {
+            max-width: 320px;
+            max-height: 320px;
+            border-radius: 12px;
+            border: 2px solid #334155;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 32px;
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #2563eb; }
+        .btn:disabled { background: #475569; cursor: not-allowed; }
+        .spinner {
+            display: none;
+            margin: 20px auto;
+            width: 36px; height: 36px;
+            border: 3px solid #334155;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .results {
+            display: none;
+            margin-top: 32px;
+        }
+        .model-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .model-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .model-card h3 .badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .badge-fuzzy { background: #1e40af; color: #93c5fd; }
+        .badge-anfis { background: #854d0e; color: #fde68a; }
+        .prediction-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+        .prediction-row .rank {
+            font-size: 14px;
+            font-weight: 700;
+            color: #64748b;
+            min-width: 24px;
+        }
+        .prediction-row .name {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .prediction-row .confidence {
+            font-size: 14px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: right;
+        }
+        .bar-bg {
+            flex: 1;
+            height: 8px;
+            background: #334155;
+            border-radius: 4px;
+            overflow: hidden;
+            max-width: 200px;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        .bar-fuzzy { background: #3b82f6; }
+        .bar-anfis { background: #f59e0b; }
+        .top-1 .name { color: #f8fafc; font-size: 17px; }
+        .top-1 .confidence { color: #22c55e; font-size: 16px; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 700px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        .error-msg {
+            display: none;
+            background: #451a1a;
+            border: 1px solid #7f1d1d;
+            color: #fca5a5;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Farm Insect Detector</h1>
+        <p>Upload an insect photo — Mamdani FIS vs ANFIS predictions</p>
+    </div>
+    <div class="container">
+        <div class="upload-area" id="drop-zone" onclick="document.getElementById('file-input').click()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+            <h3>Drop an insect image here</h3>
+            <p>or click to browse — JPG, PNG supported</p>
+        </div>
+        <input type="file" id="file-input" accept="image/*">
+
+        <div class="preview-section" id="preview-section">
+            <img id="preview-img" src="" alt="Preview">
+            <br>
+            <button class="btn" id="detect-btn" onclick="detect()">Detect Insect</button>
+        </div>
+
+        <div class="spinner" id="spinner"></div>
+        <div class="error-msg" id="error-msg"></div>
+
+        <div class="results" id="results">
+            <div class="grid-2">
+                <div class="model-card" id="fuzzy-card">
+                    <h3>Mamdani FIS <span class="badge badge-fuzzy">Fuzzy Logic</span></h3>
+                    <div id="fuzzy-results"></div>
+                </div>
+                <div class="model-card" id="anfis-card">
+                    <h3>ANFIS <span class="badge badge-anfis">Neuro-Fuzzy</span></h3>
+                    <div id="anfis-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const previewSection = document.getElementById('preview-section');
+        const previewImg = document.getElementById('preview-img');
+        let selectedFile = null;
+
+        ['dragenter', 'dragover'].forEach(e => {
+            dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(e => {
+            dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.remove('dragover'); });
+        });
+        dropZone.addEventListener('drop', ev => {
+            const file = ev.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) handleFile(file);
+        });
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files[0]) handleFile(fileInput.files[0]);
+        });
+
+        function handleFile(file) {
+            selectedFile = file;
+            const reader = new FileReader();
+            reader.onload = e => {
+                previewImg.src = e.target.result;
+                previewSection.style.display = 'block';
+                document.getElementById('results').style.display = 'none';
+                document.getElementById('error-msg').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function detect() {
+            if (!selectedFile) return;
+            const btn = document.getElementById('detect-btn');
+            const spinner = document.getElementById('spinner');
+            const results = document.getElementById('results');
+            const errorMsg = document.getElementById('error-msg');
+
+            btn.disabled = true;
+            spinner.style.display = 'block';
+            results.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+
+            try {
+                const resp = await fetch('/predict', { method: 'POST', body: formData });
+                const data = await resp.json();
+                if (data.error) {
+                    errorMsg.textContent = data.error;
+                    errorMsg.style.display = 'block';
+                } else {
+                    renderResults('fuzzy-results', data.fuzzy, 'bar-fuzzy');
+                    renderResults('anfis-results', data.anfis, 'bar-anfis');
+                    results.style.display = 'block';
+                }
+            } catch (err) {
+                errorMsg.textContent = 'Request failed: ' + err.message;
+                errorMsg.style.display = 'block';
+            }
+            spinner.style.display = 'none';
+            btn.disabled = false;
+        }
+
+        function renderResults(containerId, predictions, barClass) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            predictions.forEach((p, i) => {
+                const row = document.createElement('div');
+                row.className = 'prediction-row' + (i === 0 ? ' top-1' : '');
+                const pct = (p.confidence * 100).toFixed(1);
+                row.innerHTML = `
+                    <span class="rank">#${i + 1}</span>
+                    <span class="name">${p.name}</span>
+                    <div class="bar-bg"><div class="bar-fill ${barClass}" style="width:${pct}%"></div></div>
+                    <span class="confidence">${pct}%</span>
+                `;
+                container.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
