@@ -2,15 +2,16 @@
 import sys
 import os
 import pickle
+import json
 import numpy as np
 import cv2
 from PIL import Image
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_from_directory
 import tensorflow as tf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from config import OUTPUT_DIR, IMG_SIZE
+from config import OUTPUT_DIR, IMG_SIZE, SHORT_NAMES
 from features.feature_utils import extract_all_features
 from models.anfis_model import ANFISModel
 
@@ -22,6 +23,7 @@ anfis_model = None
 scaler = None
 pca = None
 inv_label_map = None
+comparison_data = None
 
 
 def load_models():
@@ -53,6 +55,17 @@ def load_models():
         anfis_path, custom_objects={"ANFISModel": ANFISModel}
     )
     print("  ANFIS loaded.")
+
+    # Load comparison results if available
+    global comparison_data
+    comp_path = os.path.join(OUTPUT_DIR, "comparison_data.json")
+    if os.path.exists(comp_path):
+        with open(comp_path, "r") as f:
+            comparison_data = json.load(f)
+        print("  Comparison data loaded.")
+    else:
+        print("  No comparison data found. Run 'python3 generate_comparison.py' to create it.")
+
     print("All models ready!")
 
 
@@ -160,6 +173,20 @@ def predict():
         })
     except Exception as e:
         return jsonify({"error": f"Prediction failed: {str(e)}"})
+
+
+@app.route("/comparison")
+def comparison():
+    """Return comparison metrics as JSON."""
+    if comparison_data is None:
+        return jsonify({"error": "No comparison data. Run 'python3 generate_comparison.py' first."})
+    return jsonify(comparison_data)
+
+
+@app.route("/outputs/<path:filename>")
+def serve_plot(filename):
+    """Serve plot images from outputs directory."""
+    return send_from_directory(OUTPUT_DIR, filename)
 
 
 if __name__ == "__main__":

@@ -18,21 +18,37 @@
             padding: 24px 0;
             text-align: center;
         }
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #f8fafc;
-        }
-        .header p {
-            color: #94a3b8;
-            margin-top: 6px;
-            font-size: 14px;
-        }
-        .container {
-            max-width: 960px;
-            margin: 32px auto;
+        .header h1 { font-size: 28px; font-weight: 700; color: #f8fafc; }
+        .header p { color: #94a3b8; margin-top: 6px; font-size: 14px; }
+
+        /* Tabs */
+        .tab-bar {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
             padding: 0 20px;
         }
+        .tab-btn {
+            padding: 14px 28px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover { color: #cbd5e1; }
+        .tab-btn.active { color: #3b82f6; border-bottom-color: #3b82f6; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .container { max-width: 1080px; margin: 32px auto; padding: 0 20px; }
+
+        /* Upload */
         .upload-area {
             border: 2px dashed #475569;
             border-radius: 16px;
@@ -42,200 +58,227 @@
             transition: all 0.2s;
             background: #1e293b;
         }
-        .upload-area:hover, .upload-area.dragover {
-            border-color: #3b82f6;
-            background: #1e293b;
-        }
-        .upload-area svg {
-            width: 48px;
-            height: 48px;
-            color: #64748b;
-            margin-bottom: 12px;
-        }
+        .upload-area:hover, .upload-area.dragover { border-color: #3b82f6; }
+        .upload-area svg { width: 48px; height: 48px; color: #64748b; margin-bottom: 12px; }
         .upload-area h3 { color: #cbd5e1; font-size: 18px; }
         .upload-area p { color: #64748b; font-size: 13px; margin-top: 8px; }
         #file-input { display: none; }
-        .preview-section {
-            display: none;
-            margin-top: 24px;
-            text-align: center;
-        }
+        .preview-section { display: none; margin-top: 24px; text-align: center; }
         .preview-section img {
-            max-width: 320px;
-            max-height: 320px;
-            border-radius: 12px;
-            border: 2px solid #334155;
+            max-width: 320px; max-height: 320px;
+            border-radius: 12px; border: 2px solid #334155;
         }
         .btn {
-            display: inline-block;
-            margin-top: 16px;
-            padding: 12px 32px;
-            background: #3b82f6;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
+            display: inline-block; margin-top: 16px; padding: 12px 32px;
+            background: #3b82f6; color: #fff; border: none; border-radius: 8px;
+            font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s;
         }
         .btn:hover { background: #2563eb; }
         .btn:disabled { background: #475569; cursor: not-allowed; }
         .spinner {
-            display: none;
-            margin: 20px auto;
+            display: none; margin: 20px auto;
             width: 36px; height: 36px;
-            border: 3px solid #334155;
-            border-top-color: #3b82f6;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+            border: 3px solid #334155; border-top-color: #3b82f6;
+            border-radius: 50%; animation: spin 0.8s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .results {
-            display: none;
-            margin-top: 32px;
-        }
+
+        /* Result cards */
+        .results { display: none; margin-top: 32px; }
         .model-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 20px;
+            background: #1e293b; border: 1px solid #334155;
+            border-radius: 12px; padding: 24px; margin-bottom: 20px;
         }
         .model-card h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            font-size: 18px; font-weight: 600; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 8px;
         }
-        .model-card h3 .badge {
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 20px;
-            font-weight: 500;
-        }
+        .badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
         .badge-fuzzy { background: #1e40af; color: #93c5fd; }
         .badge-anfis { background: #854d0e; color: #fde68a; }
-        .prediction-row {
-            display: flex;
-            align-items: center;
-            margin-bottom: 12px;
-            gap: 12px;
-        }
-        .prediction-row .rank {
-            font-size: 14px;
-            font-weight: 700;
-            color: #64748b;
-            min-width: 24px;
-        }
-        .prediction-row .name {
-            flex: 1;
-            font-size: 15px;
-            font-weight: 500;
-        }
-        .prediction-row .confidence {
-            font-size: 14px;
-            font-weight: 600;
-            min-width: 60px;
-            text-align: right;
-        }
-        .bar-bg {
-            flex: 1;
-            height: 8px;
-            background: #334155;
-            border-radius: 4px;
-            overflow: hidden;
-            max-width: 200px;
-        }
-        .bar-fill {
-            height: 100%;
-            border-radius: 4px;
-            transition: width 0.5s ease;
-        }
+        .prediction-row { display: flex; align-items: center; margin-bottom: 12px; gap: 12px; }
+        .prediction-row .rank { font-size: 14px; font-weight: 700; color: #64748b; min-width: 24px; }
+        .prediction-row .name { flex: 1; font-size: 15px; font-weight: 500; }
+        .prediction-row .confidence { font-size: 14px; font-weight: 600; min-width: 60px; text-align: right; }
+        .bar-bg { flex: 1; height: 8px; background: #334155; border-radius: 4px; overflow: hidden; max-width: 200px; }
+        .bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
         .bar-fuzzy { background: #3b82f6; }
         .bar-anfis { background: #f59e0b; }
         .top-1 .name { color: #f8fafc; font-size: 17px; }
         .top-1 .confidence { color: #22c55e; font-size: 16px; }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        @media (max-width: 700px) {
-            .grid-2 { grid-template-columns: 1fr; }
-        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .error-msg {
-            display: none;
-            background: #451a1a;
-            border: 1px solid #7f1d1d;
-            color: #fca5a5;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-top: 16px;
+            display: none; background: #451a1a; border: 1px solid #7f1d1d;
+            color: #fca5a5; padding: 12px 16px; border-radius: 8px; margin-top: 16px;
+        }
+
+        /* Comparison section */
+        .comp-section { margin-bottom: 36px; }
+        .comp-section h2 {
+            font-size: 20px; font-weight: 700; margin-bottom: 16px;
+            padding-bottom: 8px; border-bottom: 1px solid #334155;
+        }
+        .metrics-table {
+            width: 100%; border-collapse: collapse;
+            background: #1e293b; border-radius: 12px; overflow: hidden;
+        }
+        .metrics-table th, .metrics-table td {
+            padding: 12px 16px; text-align: left; border-bottom: 1px solid #334155;
+        }
+        .metrics-table th { background: #0f172a; color: #94a3b8; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .metrics-table td { font-size: 14px; }
+        .metrics-table tr:last-child td { border-bottom: none; }
+        .winner { color: #22c55e; font-weight: 700; }
+        .loser { color: #94a3b8; }
+
+        .plot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .plot-grid img {
+            width: 100%; border-radius: 10px; border: 1px solid #334155;
+            cursor: pointer; transition: transform 0.2s;
+        }
+        .plot-grid img:hover { transform: scale(1.02); }
+        .plot-grid .full-width { grid-column: 1 / -1; max-width: 600px; margin: 0 auto; }
+
+        /* Per-class table */
+        .class-table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; font-size: 13px; }
+        .class-table th, .class-table td { padding: 8px 12px; text-align: center; border-bottom: 1px solid #334155; }
+        .class-table th { background: #0f172a; color: #94a3b8; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .class-table td:first-child { text-align: left; font-weight: 500; }
+        .cell-better { color: #22c55e; font-weight: 600; }
+
+        .comp-loading { text-align: center; padding: 40px; color: #64748b; }
+
+        /* Lightbox */
+        .lightbox {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 100; justify-content: center; align-items: center; cursor: pointer;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 8px; }
+
+        @media (max-width: 700px) {
+            .grid-2, .plot-grid { grid-template-columns: 1fr; }
+            .plot-grid .full-width { max-width: 100%; }
         }
     </style>
 </head>
 <body>
     <div class="header">
         <h1>Farm Insect Detector</h1>
-        <p>Upload an insect photo — Mamdani FIS vs ANFIS predictions</p>
+        <p>Mamdani Fuzzy Inference System vs ANFIS — 15-class insect classification</p>
     </div>
-    <div class="container">
-        <div class="upload-area" id="drop-zone" onclick="document.getElementById('file-input').click()">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
-            </svg>
-            <h3>Drop an insect image here</h3>
-            <p>or click to browse — JPG, PNG supported</p>
-        </div>
-        <input type="file" id="file-input" accept="image/*">
 
-        <div class="preview-section" id="preview-section">
-            <img id="preview-img" src="" alt="Preview">
-            <br>
-            <button class="btn" id="detect-btn" onclick="detect()">Detect Insect</button>
-        </div>
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('detector')">Insect Detector</button>
+        <button class="tab-btn" onclick="switchTab('comparison')">Model Comparison</button>
+    </div>
 
-        <div class="spinner" id="spinner"></div>
-        <div class="error-msg" id="error-msg"></div>
+    <!-- TAB 1: Detector -->
+    <div class="tab-content active" id="tab-detector">
+        <div class="container">
+            <div class="upload-area" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                </svg>
+                <h3>Drop an insect image here</h3>
+                <p>or click to browse — JPG, PNG supported</p>
+            </div>
+            <input type="file" id="file-input" accept="image/*">
 
-        <div class="results" id="results">
-            <div class="grid-2">
-                <div class="model-card" id="fuzzy-card">
-                    <h3>Mamdani FIS <span class="badge badge-fuzzy">Fuzzy Logic</span></h3>
-                    <div id="fuzzy-results"></div>
-                </div>
-                <div class="model-card" id="anfis-card">
-                    <h3>ANFIS <span class="badge badge-anfis">Neuro-Fuzzy</span></h3>
-                    <div id="anfis-results"></div>
+            <div class="preview-section" id="preview-section">
+                <img id="preview-img" src="" alt="Preview"><br>
+                <button class="btn" id="detect-btn" onclick="detect()">Detect Insect</button>
+            </div>
+
+            <div class="spinner" id="spinner"></div>
+            <div class="error-msg" id="error-msg"></div>
+
+            <div class="results" id="results">
+                <div class="grid-2">
+                    <div class="model-card">
+                        <h3>Mamdani FIS <span class="badge badge-fuzzy">Fuzzy Logic</span></h3>
+                        <div id="fuzzy-results"></div>
+                    </div>
+                    <div class="model-card">
+                        <h3>ANFIS <span class="badge badge-anfis">Neuro-Fuzzy</span></h3>
+                        <div id="anfis-results"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- TAB 2: Comparison -->
+    <div class="tab-content" id="tab-comparison">
+        <div class="container">
+            <div class="comp-loading" id="comp-loading">Loading comparison data...</div>
+            <div id="comp-content" style="display:none;">
+
+                <!-- Summary metrics -->
+                <div class="comp-section">
+                    <h2>Overall Metrics</h2>
+                    <table class="metrics-table" id="summary-table">
+                        <thead>
+                            <tr><th>Metric</th><th>Mamdani FIS</th><th>ANFIS</th><th>Winner</th></tr>
+                        </thead>
+                        <tbody id="summary-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- Per-class F1 -->
+                <div class="comp-section">
+                    <h2>Per-Class Performance (F1-Score)</h2>
+                    <div style="overflow-x:auto;">
+                        <table class="class-table" id="class-table">
+                            <thead><tr id="class-header"></tr></thead>
+                            <tbody id="class-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Plots -->
+                <div class="comp-section">
+                    <h2>Visualizations</h2>
+                    <div class="plot-grid" id="plot-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for plot zoom -->
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+        <img id="lightbox-img" src="">
+    </div>
+
     <script>
+        /* ── Tabs ── */
+        function switchTab(name) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            event.target.classList.add('active');
+            if (name === 'comparison' && !compLoaded) loadComparison();
+        }
+
+        /* ── Detector ── */
         const dropZone = document.getElementById('drop-zone');
         const fileInput = document.getElementById('file-input');
         const previewSection = document.getElementById('preview-section');
         const previewImg = document.getElementById('preview-img');
         let selectedFile = null;
 
-        ['dragenter', 'dragover'].forEach(e => {
+        ['dragenter','dragover'].forEach(e => {
             dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.add('dragover'); });
         });
-        ['dragleave', 'drop'].forEach(e => {
+        ['dragleave','drop'].forEach(e => {
             dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.remove('dragover'); });
         });
         dropZone.addEventListener('drop', ev => {
             const file = ev.dataTransfer.files[0];
             if (file && file.type.startsWith('image/')) handleFile(file);
         });
-        fileInput.addEventListener('change', () => {
-            if (fileInput.files[0]) handleFile(fileInput.files[0]);
-        });
+        fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
 
         function handleFile(file) {
             selectedFile = file;
@@ -255,32 +298,21 @@
             const spinner = document.getElementById('spinner');
             const results = document.getElementById('results');
             const errorMsg = document.getElementById('error-msg');
-
-            btn.disabled = true;
-            spinner.style.display = 'block';
-            results.style.display = 'none';
-            errorMsg.style.display = 'none';
-
+            btn.disabled = true; spinner.style.display = 'block';
+            results.style.display = 'none'; errorMsg.style.display = 'none';
             const formData = new FormData();
             formData.append('image', selectedFile);
-
             try {
                 const resp = await fetch('/predict', { method: 'POST', body: formData });
                 const data = await resp.json();
-                if (data.error) {
-                    errorMsg.textContent = data.error;
-                    errorMsg.style.display = 'block';
-                } else {
+                if (data.error) { errorMsg.textContent = data.error; errorMsg.style.display = 'block'; }
+                else {
                     renderResults('fuzzy-results', data.fuzzy, 'bar-fuzzy');
                     renderResults('anfis-results', data.anfis, 'bar-anfis');
                     results.style.display = 'block';
                 }
-            } catch (err) {
-                errorMsg.textContent = 'Request failed: ' + err.message;
-                errorMsg.style.display = 'block';
-            }
-            spinner.style.display = 'none';
-            btn.disabled = false;
+            } catch (err) { errorMsg.textContent = 'Request failed: ' + err.message; errorMsg.style.display = 'block'; }
+            spinner.style.display = 'none'; btn.disabled = false;
         }
 
         function renderResults(containerId, predictions, barClass) {
@@ -291,13 +323,109 @@
                 row.className = 'prediction-row' + (i === 0 ? ' top-1' : '');
                 const pct = (p.confidence * 100).toFixed(1);
                 row.innerHTML = `
-                    <span class="rank">#${i + 1}</span>
+                    <span class="rank">#${i+1}</span>
                     <span class="name">${p.name}</span>
                     <div class="bar-bg"><div class="bar-fill ${barClass}" style="width:${pct}%"></div></div>
-                    <span class="confidence">${pct}%</span>
-                `;
+                    <span class="confidence">${pct}%</span>`;
                 container.appendChild(row);
             });
+        }
+
+        /* ── Comparison ── */
+        let compLoaded = false;
+
+        async function loadComparison() {
+            try {
+                const resp = await fetch('/comparison');
+                const data = await resp.json();
+                if (data.error) {
+                    document.getElementById('comp-loading').textContent = data.error;
+                    return;
+                }
+                renderComparison(data);
+                compLoaded = true;
+            } catch (err) {
+                document.getElementById('comp-loading').textContent = 'Failed to load comparison data.';
+            }
+        }
+
+        function renderComparison(data) {
+            const s = data.summary;
+
+            // Summary table
+            const rows = [
+                ['Accuracy',  s.fuzzy.accuracy,  s.anfis.accuracy],
+                ['Precision (macro)', s.fuzzy.precision, s.anfis.precision],
+                ['Recall (macro)',    s.fuzzy.recall,    s.anfis.recall],
+                ['F1-Score (macro)',  s.fuzzy.f1,        s.anfis.f1],
+                ['Training Time (s)', s.fuzzy.train_time, s.anfis.train_time],
+                ['Inference Time (s)', s.fuzzy.inference_time, s.anfis.inference_time],
+            ];
+            const tbody = document.getElementById('summary-body');
+            rows.forEach(([label, fv, av]) => {
+                const isTime = label.includes('Time');
+                const fWins = isTime ? fv < av : fv > av;
+                const tie = fv === av;
+                const winner = tie ? 'Tie' : (fWins ? 'Mamdani FIS' : 'ANFIS');
+                const fClass = tie ? '' : (fWins ? 'winner' : 'loser');
+                const aClass = tie ? '' : (fWins ? 'loser' : 'winner');
+                const fmt = isTime ? v => v.toFixed(2) : v => (v * 100).toFixed(2) + '%';
+                tbody.innerHTML += `<tr>
+                    <td>${label}</td>
+                    <td class="${fClass}">${fmt(fv)}</td>
+                    <td class="${aClass}">${fmt(av)}</td>
+                    <td style="font-weight:600">${winner}</td>
+                </tr>`;
+            });
+
+            // Per-class table
+            const pc = data.per_class;
+            const header = document.getElementById('class-header');
+            header.innerHTML = '<th>Class</th><th colspan="2">F1-Score</th><th colspan="2">Precision</th><th colspan="2">Recall</th>';
+            header.innerHTML += '';
+            // Sub-header
+            const subHead = document.createElement('tr');
+            subHead.innerHTML = '<th></th><th>FIS</th><th>ANFIS</th><th>FIS</th><th>ANFIS</th><th>FIS</th><th>ANFIS</th>';
+            subHead.style.fontSize = '10px';
+            header.parentNode.insertBefore(subHead, header.nextSibling);
+
+            const cbody = document.getElementById('class-body');
+            pc.classes.forEach((cls, i) => {
+                const f1f = pc.fuzzy_f1[i], f1a = pc.anfis_f1[i];
+                const pf = pc.fuzzy_precision[i], pa = pc.anfis_precision[i];
+                const rf = pc.fuzzy_recall[i], ra = pc.anfis_recall[i];
+                cbody.innerHTML += `<tr>
+                    <td>${cls}</td>
+                    <td class="${f1f >= f1a ? 'cell-better' : ''}">${(f1f*100).toFixed(1)}</td>
+                    <td class="${f1a > f1f ? 'cell-better' : ''}">${(f1a*100).toFixed(1)}</td>
+                    <td class="${pf >= pa ? 'cell-better' : ''}">${(pf*100).toFixed(1)}</td>
+                    <td class="${pa > pf ? 'cell-better' : ''}">${(pa*100).toFixed(1)}</td>
+                    <td class="${rf >= ra ? 'cell-better' : ''}">${(rf*100).toFixed(1)}</td>
+                    <td class="${ra > rf ? 'cell-better' : ''}">${(ra*100).toFixed(1)}</td>
+                </tr>`;
+            });
+
+            // Plots
+            const plotGrid = document.getElementById('plot-grid');
+            const plotTitles = {
+                'metrics_comparison.png': 'Overall Metrics',
+                'per_class_f1.png': 'Per-Class F1',
+                'time_comparison.png': 'Time Comparison',
+                'confusion_matrix_mamdani_fis.png': 'Confusion Matrix — Mamdani FIS',
+                'confusion_matrix_anfis.png': 'Confusion Matrix — ANFIS',
+            };
+            data.plots.forEach(p => {
+                const img = document.createElement('img');
+                img.src = '/outputs/' + p;
+                img.alt = plotTitles[p] || p;
+                img.title = plotTitles[p] || p;
+                if (p.startsWith('confusion')) img.classList.add('full-width');
+                img.onclick = () => { document.getElementById('lightbox-img').src = img.src; document.getElementById('lightbox').classList.add('open'); };
+                plotGrid.appendChild(img);
+            });
+
+            document.getElementById('comp-loading').style.display = 'none';
+            document.getElementById('comp-content').style.display = 'block';
         }
     </script>
 </body>
